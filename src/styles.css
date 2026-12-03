@@ -92,6 +92,23 @@
 @keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 oklch(0.77 0.19 150 / 0.5); } 70% { box-shadow: 0 0 0 16px oklch(0.77 0.19 150 / 0); } 100% { box-shadow: 0 0 0 0 oklch(0.77 0.19 150 / 0); } }
 @utility animate-wa-pulse { animation: wa-pulse 2.2s infinite; }
 
+/* ---------- Hébreu (écriture de droite à gauche) ---------- */
+/* Cormorant Garamond et Nunito Sans n'ont pas de glyphes hébreux : on utilise Frank Ruhl Libre (titres) et Heebo (texte). */
+html[lang="he"] body,
+html[lang="he"] button,
+html[lang="he"] input,
+html[lang="he"] select,
+html[lang="he"] textarea { font-family: "Heebo", "Nunito Sans", system-ui, sans-serif; }
+html[lang="he"] h1, html[lang="he"] h2, html[lang="he"] h3, html[lang="he"] h4,
+html[lang="he"] .font-serif { font-family: "Frank Ruhl Libre", "Cormorant Garamond", Georgia, serif; }
+html[lang="he"] h1, html[lang="he"] h2, html[lang="he"] h3, html[lang="he"] h4 { line-height: 1.2; font-weight: 500; }
+html[lang="he"] body { line-height: 1.7; }
+/* L'espacement des lettres, les majuscules et l'italique n'ont pas de sens en hébreu. */
+html[lang="he"] .eyebrow,
+html[lang="he"] [class*="tracking-"] { letter-spacing: normal; text-transform: none; }
+html[lang="he"] em,
+html[lang="he"] .italic { font-style: normal; }
+
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
