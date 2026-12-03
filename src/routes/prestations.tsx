@@ -3,7 +3,7 @@ import { Building2, Clock, Euro, Laptop } from "lucide-react";
 import { CtaFinal } from "@/components/site/Layout";
 import { btn, PageHero, Reveal, SectionTitle } from "@/components/site/ui";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { FAQ, PRESTATIONS, reservationLink, SITE, SPECIALITES } from "@/lib/constants";
+import { FAQ, IMAGES, PRESTATIONS, reservationLink, SITE, SPECIALITES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/prestations")({
@@ -28,7 +28,7 @@ function Prestations() {
           {PRESTATIONS.map((p, i) => (
             <Reveal key={p.title}>
               <article className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
-                <img src={p.image} alt={p.title} width={1024} height={768} loading="lazy" className={cn("aspect-[4/3] w-full rounded-2xl object-cover", i % 2 && "md:order-2")} />
+                <img src={p.image} alt={p.title} width={1024} height={768} loading="lazy" className={cn("aspect-[4/3] w-full rounded-2xl object-cover", p.image === IMAGES.portrait && "object-top", i % 2 && "md:order-2")} />
                 <div>
                   <p className="eyebrow">0{i + 1}</p>
                   <h2 className="mt-3 text-4xl">{p.title}</h2>
