@@ -58,12 +58,6 @@ export const METHODE = [
   { title: "Suivi et ajustements", text: "Nous faisons évoluer l'accompagnement au fil de vos ressentis." },
 ];
 
-export const TEMOIGNAGES = [
-  { name: "Claire, 34 ans", text: "[TÉMOIGNAGE À REMPLACER] Une écoute rare et des séances qui m'ont aidée à retrouver un cycle plus serein." },
-  { name: "Sophie, 41 ans", text: "[TÉMOIGNAGE À REMPLACER] J'ai enfin compris mon corps. Je me sens plus énergique et apaisée." },
-  { name: "Inès, 29 ans", text: "[TÉMOIGNAGE À REMPLACER] Un accompagnement précieux pendant ma grossesse, tout en douceur." },
-];
-
 export const PRESTATIONS: {
   title: string;
   image: string;

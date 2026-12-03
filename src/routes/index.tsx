@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as Icons from "lucide-react";
-import { Building2, Laptop, Quote, Sparkles } from "lucide-react";
+import { Building2, Laptop, Sparkles } from "lucide-react";
 import { CtaFinal } from "@/components/site/Layout";
 import { btn, LeafMotif, Reveal, SectionTitle } from "@/components/site/ui";
-import { IMAGES, METHODE, OUTILS, SITE, SPECIALITES, TEMOIGNAGES, whatsappLink } from "@/lib/constants";
+import { IMAGES, METHODE, OUTILS, SITE, SPECIALITES, whatsappLink } from "@/lib/constants";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -124,22 +124,6 @@ function Index() {
                 <h3 className="mt-5 text-3xl">{t}</h3>
                 <p className="mt-3 text-muted-foreground">{d}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* TÉMOIGNAGES */}
-      <section className="bg-secondary py-20 md:py-28">
-        <div className="container-site">
-          <SectionTitle eyebrow="Témoignages" title="Elles m'ont fait confiance" />
-          <div className="grid gap-6 md:grid-cols-3">
-            {TEMOIGNAGES.map((t) => (
-              <figure key={t.name} className="rounded-2xl bg-card p-8 shadow-soft">
-                <Quote className="h-6 w-6 text-primary" />
-                <blockquote className="mt-4 font-serif text-xl italic leading-snug text-ink">{t.text}</blockquote>
-                <figcaption className="eyebrow mt-6">{t.name}</figcaption>
-              </figure>
             ))}
           </div>
         </div>
