@@ -16,7 +16,7 @@ export const SITE = {
   phone: "058 779 12 97",
   phoneHref: "tel:+972587791297",
   whatsapp: "972587791297", // format international sans + ni espaces
-  email: "contact@exemple.fr",
+  email: "Rebeccaguedjmtc@gmail.com",
   address: "Rue San Martin 8, Katamon, Jérusalem",
   hours: ["Mardi : 9h30 – 18h30", "Mercredi : 9h30 – 18h30", "Jeudi : 9h30 – 18h30"],
   instagram: "https://instagram.com/",
