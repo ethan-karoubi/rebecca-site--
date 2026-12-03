@@ -46,7 +46,7 @@ function About() {
           <Reveal delay={150} className="space-y-5 leading-relaxed">
             <p className="eyebrow">Mon parcours</p>
             <h2 className="display-lg">Bonjour, je suis {SITE.name}</h2>
-            <p>Praticienne en médecine traditionnelle chinoise depuis [X ANNÉES — À COMPLÉTER], j'exerce à [VILLE — À COMPLÉTER] où j'accompagne principalement les femmes, à chaque étape de leur vie.</p>
+            <p>Praticienne en médecine traditionnelle chinoise depuis 4 ans, j'exerce à Jérusalem et dans les alentours où j'accompagne principalement les femmes, à chaque étape de leur vie.</p>
             <p>Mon chemin vers la médecine chinoise est né d'une conviction : notre corps nous parle, et chaque symptôme est un message. J'ai voulu apprendre à l'écouter, puis à aider d'autres femmes à le faire.</p>
             <p>Aujourd'hui, j'associe acupuncture, Tuina, ventouses, phytothérapie et conseils d'hygiène de vie pour vous proposer un accompagnement complet, doux et profondément humain.</p>
           </Reveal>
