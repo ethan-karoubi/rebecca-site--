@@ -69,7 +69,6 @@ export const PRESTATIONS: {
   desc: string;
   duration: string;
   ideal: string;
-  price?: string;
 }[] = [
   { title: "Acupuncture", image: acupuncture, desc: "Par la pose de fines aiguilles stériles sur des points précis, l'acupuncture vise à rétablir la libre circulation de l'énergie et à soutenir l'équilibre global du corps.", duration: 'Durée: 6/7', ideal: "troubles du cycle, stress, sommeil, douleurs." },
   { title: "Ventouses", image: ventouses, desc: "Posées sur la peau, les ventouses créent une légère aspiration qui favorise la circulation et aide à relâcher les tensions musculaires profondes.", duration: 'Durée : 1 H', ideal: "tensions dorsales, fatigue, récupération." },
@@ -79,7 +78,7 @@ export const PRESTATIONS: {
   { title: "Coaching nutritionnelle  en hygiène de vie.", image: portrait, desc: "Sommeil, rythme, mouvement, gestion du stress : nous construisons ensemble des habitudes durables et réalistes.\nRéaliation en présentiel et a distance.", duration: '', ideal: "stress, sommeil, envie de changement." },
   { title: "Drainage lymphatique", image: drainage, desc: "Des manœuvres douces et rythmées pour soutenir la circulation lymphatique et favoriser une sensation de légèreté.", duration: 'Durée 1 H', ideal: "jambes lourdes, rétention d'eau." },
   { title: "Accompagnement grossesse et post-partum", image: portrait, desc: "Un suivi bienveillant pour soutenir votre bien-être pendant la grossesse puis accompagner la récupération après l'accouchement.", duration: 'Durée : 6/7', ideal: "nausées, fatigue, récupération post-natale." },
-  { title: "Auriculothérapie", image: auriculo, desc: "Des aiguilles très fines sont posées sur des points précis de l'oreille, réflexes des organes du corps. Ce soin doux apaise le système nerveux et accompagne votre rééquilibrage. Je pratique aussi le protocole Nada, un protocole de cinq points utilisé pour le stress et les addictions.", duration: "Durée 1h", ideal: "stress, perte de poids, protocole Nada.", price: "NA" },
+  { title: "Auriculothérapie", image: auriculo, desc: "Des aiguilles très fines sont posées sur des points précis de l'oreille, réflexes des organes du corps. Ce soin doux apaise le système nerveux et accompagne votre rééquilibrage. Je pratique aussi le protocole Nada, un protocole de cinq points utilisé pour le stress et les addictions.", duration: "Durée 1h", ideal: "stress, perte de poids, protocole Nada." },
 ];
 
 export const FAQ = [
