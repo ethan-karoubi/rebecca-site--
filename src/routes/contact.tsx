@@ -89,7 +89,7 @@ function Contact() {
           </aside>
         </div>
         <div className="container-site mt-16">
-          <iframe title="Localisation du cabinet [CARTE À REMPLACER]" src={SITE.mapEmbed} loading="lazy" className="h-72 w-full rounded-2xl border-0 md:aspect-video md:h-auto" />
+          <iframe title="Localisation du cabinet" src={SITE.mapEmbed} loading="lazy" className="h-72 w-full rounded-2xl border-0 md:aspect-video md:h-auto" />
         </div>
       </section>
     </>

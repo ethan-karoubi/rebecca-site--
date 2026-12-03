@@ -17,11 +17,11 @@ export const SITE = {
   phoneHref: "tel:+972587791297",
   whatsapp: "972587791297", // format international sans + ni espaces
   email: "contact@exemple.fr",
-  address: "[ADRESSE DU CABINET À COMPLÉTER]",
-  hours: ["Lundi – Vendredi : 9h – 19h [À COMPLÉTER]", "Samedi : 9h – 13h [À COMPLÉTER]"],
+  address: "Rue San Martin 8, Katamon, Jérusalem",
+  hours: ["Mardi : 9h30 – 18h30", "Mercredi : 9h30 – 18h30", "Jeudi : 9h30 – 18h30"],
   instagram: "https://instagram.com/",
   facebook: "https://facebook.com/",
-  mapEmbed: "https://www.google.com/maps?q=Paris&output=embed",
+  mapEmbed: "https://www.google.com/maps?q=Rue+San+Martin+8,+Katamon,+Jerusalem&output=embed",
 };
 
 export const whatsappLink = (text = "Bonjour, je souhaite prendre rendez-vous") =>
