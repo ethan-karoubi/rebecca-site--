@@ -5,7 +5,7 @@ import { NAV, SITE, whatsappLink } from "@/lib/constants";
 import { LANGUAGES, useLang, useT, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import logoImg from "@/assets/logo.png";
-import { btn, FlagFR, FlagIL, LeafMotif, WhatsAppIcon } from "./ui";
+import { btn, FlagFR, FlagGB, FlagIL, LeafMotif, WhatsAppIcon } from "./ui";
 
 function Logo() {
   const t = useT();
@@ -23,6 +23,7 @@ function Logo() {
 /** Drapeau et taille de chaque langue. Pour ajouter une langue, ajouter son drapeau ici. */
 const FLAGS: Record<Lang, { Flag: ComponentType<{ className?: string }>; size: string }> = {
   fr: { Flag: FlagFR, size: "h-4 w-6" },
+  en: { Flag: FlagGB, size: "h-4 w-6" },
   he: { Flag: FlagIL, size: "h-[17px] w-6" },
 };
 const flagRing = "rounded-[2px] shadow-[0_0_0_1px_rgba(0,0,0,0.15)]";

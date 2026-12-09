@@ -118,3 +118,16 @@ export function FlagIL({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** Drapeau du Royaume-Uni (langue anglaise), version simplifiée au format 3:2. */
+export function FlagGB({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 40" className={className} aria-hidden>
+      <rect width="60" height="40" fill="#012169" />
+      <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" strokeWidth="7" />
+      <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" strokeWidth="2.5" />
+      <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" strokeWidth="12" />
+      <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" strokeWidth="7" />
+    </svg>
+  );
+}

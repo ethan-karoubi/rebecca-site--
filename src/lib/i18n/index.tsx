@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { fr, type Dict } from "./fr";
+import { en } from "./en";
 import { he } from "./he";
 
-export { fr, he };
+export { fr, en, he };
 export type { Dict };
 
 /**
@@ -14,13 +15,14 @@ export type { Dict };
  */
 export const LANGUAGES = [
   { code: "fr", label: "Français", dir: "ltr" },
+  { code: "en", label: "English", dir: "ltr" },
   { code: "he", label: "עברית", dir: "rtl" },
 ] as const;
 
 export type Lang = (typeof LANGUAGES)[number]["code"];
 export type Dir = (typeof LANGUAGES)[number]["dir"];
 
-const DICTS: Record<Lang, Dict> = { fr, he };
+const DICTS: Record<Lang, Dict> = { fr, en, he };
 const STORAGE_KEY = "lang";
 const isLang = (v: unknown): v is Lang => LANGUAGES.some((l) => l.code === v);
 const dirOf = (lang: Lang): Dir => LANGUAGES.find((l) => l.code === lang)?.dir ?? "ltr";
