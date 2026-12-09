@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Footer, Header, WhatsAppButton } from "@/components/site/Layout";
 import { btn } from "@/components/site/ui";
-import { LangProvider, useT } from "@/lib/i18n";
+import { LANG_BOOT_SCRIPT, LangProvider, useT } from "@/lib/i18n";
 
 function NotFoundComponent() {
   const t = useT();
@@ -62,7 +62,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       {
         // Applique la langue mémorisée (lang + direction) avant l'affichage pour éviter un saut de mise en page.
-        children: "try{var l=localStorage.getItem('lang');if(l==='he'){document.documentElement.lang='he';document.documentElement.dir='rtl'}}catch(e){}",
+        children: LANG_BOOT_SCRIPT,
       },
     ],
     links: [

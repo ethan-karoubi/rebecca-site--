@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, MapPin, Menu, Phone, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Check, ChevronDown, Facebook, Instagram, MapPin, Menu, Phone, X } from "lucide-react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { NAV, SITE, whatsappLink } from "@/lib/constants";
-import { useLang, useT } from "@/lib/i18n";
+import { LANGUAGES, useLang, useT, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import logoImg from "@/assets/logo.png";
 import { btn, FlagFR, FlagIL, LeafMotif, WhatsAppIcon } from "./ui";
@@ -20,23 +20,77 @@ function Logo() {
   );
 }
 
-/** Le drapeau affiché est celui de la langue actuelle ; un clic bascule vers l'autre langue. */
-function LangSwitch({ className }: { className?: string }) {
-  const { lang, toggleLang, t } = useLang();
+/** Drapeau et taille de chaque langue. Pour ajouter une langue, ajouter son drapeau ici. */
+const FLAGS: Record<Lang, { Flag: ComponentType<{ className?: string }>; size: string }> = {
+  fr: { Flag: FlagFR, size: "h-4 w-6" },
+  he: { Flag: FlagIL, size: "h-[17px] w-6" },
+};
+const flagRing = "rounded-[2px] shadow-[0_0_0_1px_rgba(0,0,0,0.15)]";
+
+/** Bouton de langue : montre le drapeau actuel et ouvre la liste des langues disponibles. */
+function LangMenu({ onOpen }: { onOpen?: () => void }) {
+  const { lang, setLang, t } = useLang();
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); btnRef.current?.focus(); }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const { Flag, size } = FLAGS[lang];
+
   return (
-    <button
-      type="button"
-      onClick={toggleLang}
-      aria-label={t.switch.aria}
-      title={t.switch.title}
-      className={cn("flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border bg-background transition-all duration-300 hover:border-primary hover:shadow-soft", className)}
-    >
-      {lang === "fr" ? (
-        <FlagFR className="h-4 w-6 rounded-[2px] shadow-[0_0_0_1px_rgba(0,0,0,0.15)]" />
-      ) : (
-        <FlagIL className="h-[17px] w-6 rounded-[2px] shadow-[0_0_0_1px_rgba(0,0,0,0.15)]" />
+    <div ref={wrapRef} className="relative">
+      <button
+        ref={btnRef}
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls="lang-menu"
+        aria-label={t.language.aria}
+        onClick={() => { if (!open) onOpen?.(); setOpen(!open); }}
+        className="flex h-11 cursor-pointer items-center gap-1.5 rounded-full border bg-background px-3 transition-all duration-300 hover:border-primary hover:shadow-soft"
+      >
+        <Flag className={cn(size, flagRing)} />
+        <ChevronDown className={cn("h-3.5 w-3.5 text-muted-foreground transition-transform duration-200", open && "rotate-180")} />
+      </button>
+      {open && (
+        <div id="lang-menu" role="menu" aria-label={t.language.aria} className="absolute end-0 top-full z-[70] mt-2 min-w-44 animate-in fade-in-0 zoom-in-95 rounded-2xl border bg-background p-1.5 shadow-lift">
+          {LANGUAGES.map(({ code, label }) => {
+            const { Flag: ItemFlag, size: itemSize } = FLAGS[code];
+            const active = code === lang;
+            return (
+              <button
+                key={code}
+                type="button"
+                role="menuitemradio"
+                aria-checked={active}
+                lang={code}
+                onClick={() => { setLang(code); setOpen(false); btnRef.current?.focus(); }}
+                className={cn("flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-start text-sm transition-colors hover:bg-secondary", active ? "font-semibold text-ink" : "text-foreground")}
+              >
+                <ItemFlag className={cn(itemSize, flagRing, "shrink-0")} />
+                <span className="flex-1 text-start"><bdi>{label}</bdi></span>
+                {active && <Check className="h-4 w-4 shrink-0 text-primary-hover" />}
+              </button>
+            );
+          })}
+        </div>
       )}
-    </button>
+    </div>
   );
 }
 
@@ -69,10 +123,10 @@ export function Header() {
             <Link key={n.to} to={n.to} className={navLink} activeOptions={{ exact: true }}>{t.nav[n.key]}</Link>
           ))}
           <a href={whatsappLink(t.wa.message)} target="_blank" rel="noopener noreferrer" className={btn({ variant: "primary" })}>{t.nav.cta}</a>
-          <LangSwitch />
+          <LangMenu />
         </nav>
         <div className="flex items-center gap-1 lg:hidden">
-          <LangSwitch />
+          <LangMenu onOpen={() => setOpen(false)} />
           <button className="flex h-11 w-11 items-center justify-center text-ink" aria-label={open ? t.nav.closeMenu : t.nav.openMenu} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </button>

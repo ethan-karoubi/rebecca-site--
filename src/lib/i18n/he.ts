@@ -47,7 +47,7 @@ const legalSections: [string, string[]][] = [
 ];
 
 export const he: Dict = {
-  switch: { aria: "מעבר לצרפתית (Français)", title: "Français" },
+  language: { aria: "בחירת שפה" },
   skip: "מעבר לתוכן",
 
   site: {

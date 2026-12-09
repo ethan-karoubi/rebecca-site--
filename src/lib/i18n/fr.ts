@@ -43,8 +43,8 @@ const legalSections: [string, string[]][] = [
 ];
 
 export const fr = {
-  /** Bouton de changement de langue (le drapeau affiché est celui de la langue actuelle). */
-  switch: { aria: "Passer le site en hébreu (עברית)", title: "עברית" },
+  /** Menu de choix de la langue (les noms des langues s'écrivent dans leur propre langue : voir LANGUAGES). */
+  language: { aria: "Choisir la langue" },
   skip: "Aller au contenu",
 
   site: {
